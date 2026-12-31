@@ -128,8 +128,8 @@ export default function AboutPage({ initialData }) {
       label: layoutBlocksProductSection[3]?.richText?.root?.children?.find(child => child.tag === "h4")?.children[0]?.text || "Default Label",
       title: layoutBlocksProductSection[3]?.richText?.root?.children?.find(child => child.tag === "h2")?.children[0]?.text || "Default Title",
       description: layoutBlocksProductSection[3]?.richText?.root?.children?.find(child => child.type === "paragraph")?.children[0]?.text || "Default Description",
-      modalPath: '/images/aurelle-tube.glb',
-      modalScale: layoutBlocksProductSection[3]?.modalScale || 4.2,
+      modalPath: '/images/aurelle-tube-v6.glb',
+      modalScale: layoutBlocksProductSection[3]?.modalScale || 4.8,
       modalPosition: layoutBlocksProductSection[3]?.modalPosition || [0, 0, 0],
       imageSide: imageSides[3],
       rotation: [0, 0, 0]

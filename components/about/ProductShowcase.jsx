@@ -89,6 +89,7 @@ export default function ProductShowcase({ imageSide = 'left', label, title, desc
 
                             <Canvas
                                 shadows
+                                dpr={[1, 2]} // full resolution on retina screens, so label text stays sharp
                                 camera={{ position: [0, 2, 12], fov: 35 }} // slightly up & back
                                 style={{ width: '100%', height: '100%' }}  // remove CSS transform
                             >

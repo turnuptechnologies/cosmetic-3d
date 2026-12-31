@@ -2,13 +2,24 @@
 
 import { useGLTF , Center} from '@react-three/drei'
 import { useRef, useEffect } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import gsap from 'gsap'
 
 export default function Model({ modelPath, scale = 0.5, position = [0, 0, 0], rotation = [0, 0, 0] }) {
   const groupRef = useRef(null)
 
   const { scene } = useGLTF(modelPath)
+  const gl = useThree((state) => state.gl)
+
+  // Keeps printed labels sharp where the surface curves away from the camera
+  useEffect(() => {
+    const anisotropy = gl.capabilities.getMaxAnisotropy()
+    scene.traverse(({ material }) => {
+      if (!material?.map) return
+      material.map.anisotropy = anisotropy
+      material.map.needsUpdate = true
+    })
+  }, [scene, gl])
 
   // Initial pop-in animation
   useEffect(() => {
