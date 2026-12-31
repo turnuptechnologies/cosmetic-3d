@@ -259,7 +259,7 @@ export function ProductDetailSectiontwo({ side, model, content }) {
 >
     <div className="w-full h-full flex items-center justify-center">
         <Image 
-            src="/images/aurelle-tube.webp" 
+            src="/images/oral-care-luxury-toothpaste-cosmetic-chemist-lab-2026.webp" 
             alt="Cosmetic Product" 
             width={300}
             height={400}
